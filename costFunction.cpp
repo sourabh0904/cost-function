@@ -5,6 +5,7 @@
 #include <unordered_set>
 #include <unordered_map>
 #include "exprtk.hpp"
+#include <fstream>
 using namespace std;
 
 // inline long long cost(long long currentCost, long long edgeWeight)
@@ -196,18 +197,26 @@ int main()
 
     double cost = 0;
 
+    ofstream file("output.csv");
+    file << "x,predicted,actual\n";
+
     for (int i = 0; i < m; i++)
     {
         double predicted = evaluate(x_values[i], varMap);
         double actual = actual_values[i];
 
+        file << x_values[i] << "," << predicted << "," << actual << "\n";
+
         double error = predicted - actual;
         cost += error * error;
     }
 
+    file.close();
     cost /= m;
 
     cout << "\nFinal output = " << cost << endl;
+
+    system("python3 plot.py");
 
     // cin >> x;
     // // int result = actual(w, x, c);
